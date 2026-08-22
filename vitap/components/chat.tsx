@@ -346,7 +346,22 @@ export function Chat({
       </AnimatePresence>
 
       <AnimatePresence>
-        {entering && <motion.div initial={{ opacity: 0.8 }} animate={{ opacity: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }} className="pointer-events-none absolute inset-0 z-50 bg-gradient-to-br from-violet-600/20 via-transparent to-sky-400/20" />}
+        {entering && (
+          <motion.div
+            initial={{ opacity: 1 }}
+            animate={{ opacity: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.95, ease: 'easeOut' }}
+            className="pointer-events-none absolute inset-0 z-50 bg-gradient-to-br from-violet-600/20 via-transparent to-sky-400/20"
+          >
+            <div className="chat-wind" aria-hidden="true">
+              <span className="chat-wind-line" />
+              <span className="chat-wind-line" />
+              <span className="chat-wind-line" />
+              <span className="chat-wind-line" />
+            </div>
+          </motion.div>
+        )}
       </AnimatePresence>
     </div>
   )

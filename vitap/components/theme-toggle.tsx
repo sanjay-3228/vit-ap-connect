@@ -17,12 +17,12 @@ export function ThemeToggle() {
     return (
       <Button
         variant="outline"
-        size="icon"
         aria-label="Toggle theme"
         disabled
-        className="border-purple-500/20 bg-card/70"
+        className="theme-toggle border-border/80 bg-card/70 px-3"
       >
-        <span className="size-4" />
+        <Moon className="size-4 theme-toggle-moon" />
+        <span>Dark</span>
       </Button>
     )
   }
@@ -32,26 +32,16 @@ export function ThemeToggle() {
   return (
     <Button
       variant="outline"
-      size="icon"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="
-        border-purple-500/20
-        bg-card/70
-        text-foreground
-        backdrop-blur-xl
-        transition-all
-        duration-300
-        hover:border-purple-500/50
-        hover:bg-purple-500/10
-        hover:shadow-[0_0_18px_rgba(168,85,247,0.2)]
-      "
+      className="theme-toggle border-border/80 bg-card/70 px-3 backdrop-blur-xl"
     >
       {isDark ? (
-        <Sun className="size-4" />
+        <Sun className="size-4 theme-toggle-sun" aria-hidden="true" />
       ) : (
-        <Moon className="size-4" />
+        <Moon className="size-4 theme-toggle-moon" aria-hidden="true" />
       )}
+      <span>{isDark ? "Light" : "Dark"}</span>
     </Button>
   )
 }

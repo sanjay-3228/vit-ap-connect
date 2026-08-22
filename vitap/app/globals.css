@@ -173,3 +173,155 @@ body {
     linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
   background-size: 40px 40px;
 }
+
+/* UI polish: deeper dark mode, animated brand, theme toggle, and chat entrance */
+.theme-toggle {
+  min-width: 88px;
+  gap: 0.45rem;
+  border-radius: 0.85rem;
+  color: var(--foreground);
+  transition: border-color 300ms ease, background-color 300ms ease, box-shadow 300ms ease, transform 200ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: color-mix(in oklch, var(--neon-violet) 45%, var(--border));
+  background: color-mix(in oklch, var(--neon-violet) 8%, var(--card));
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.16);
+}
+
+.theme-toggle:active {
+  transform: scale(0.97);
+}
+
+.theme-toggle-moon {
+  color: #a9adb8;
+  filter: drop-shadow(0 0 5px rgba(169, 173, 184, 0.22));
+}
+
+.theme-toggle-sun {
+  color: #f4c542;
+  filter: drop-shadow(0 0 7px rgba(244, 197, 66, 0.45));
+}
+
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.brand-vit {
+  color: var(--foreground);
+  transition: color 450ms ease, text-shadow 450ms ease;
+}
+
+.brand-connect {
+  background: linear-gradient(90deg, #7dd3fc 0%, #a78bfa 48%, #7dd3fc 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: vit-ap-brand-shift 5.5s ease-in-out infinite;
+}
+
+@keyframes vit-ap-brand-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.dark .brand-vit {
+  color: #fff;
+}
+
+.dark {
+  --background: oklch(0.105 0.018 265);
+  --foreground: oklch(0.965 0.006 260);
+  --card: oklch(0.145 0.022 265);
+  --card-foreground: oklch(0.965 0.006 260);
+  --popover: oklch(0.145 0.022 265);
+  --popover-foreground: oklch(0.965 0.006 260);
+  --secondary: oklch(0.19 0.025 265);
+  --secondary-foreground: oklch(0.94 0.008 260);
+  --muted: oklch(0.19 0.025 265);
+  --muted-foreground: oklch(0.68 0.022 264);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+}
+
+.dark body {
+  background:
+    radial-gradient(circle at 8% 8%, rgba(56, 189, 248, 0.055), transparent 28%),
+    radial-gradient(circle at 92% 18%, rgba(124, 58, 237, 0.065), transparent 30%),
+    radial-gradient(circle at 50% 100%, rgba(59, 130, 246, 0.045), transparent 32%),
+    var(--background);
+}
+
+.dark .neon-card {
+  background: color-mix(in oklch, var(--card) 94%, transparent);
+  border-color: color-mix(in oklch, var(--neon-violet) 18%, var(--border));
+  box-shadow: 0 0 28px rgba(124, 58, 237, 0.045), inset 0 0 20px rgba(56, 189, 248, 0.012);
+}
+
+/* Name input: luminous in both themes, with a different blend in each. */
+.name-glow {
+  position: absolute;
+  inset: -4px;
+  border-radius: 1rem;
+  filter: blur(10px);
+  opacity: 0.38;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+  background: linear-gradient(110deg, rgba(56, 189, 248, 0.65), rgba(99, 102, 241, 0.45), rgba(168, 85, 247, 0.62));
+  background-size: 220% 100%;
+  animation: name-glow-shift 6s ease-in-out infinite;
+}
+
+.dark .name-glow {
+  opacity: 0.56;
+  background: linear-gradient(110deg, rgba(34, 211, 238, 0.45), rgba(124, 58, 237, 0.72), rgba(217, 70, 239, 0.48));
+  background-size: 220% 100%;
+}
+
+@keyframes name-glow-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Wind-like sweep used when the matched chat opens. */
+.chat-wind {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.chat-wind-line {
+  position: absolute;
+  left: -35%;
+  width: 70%;
+  height: 1px;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateX(-12vw) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.55), rgba(167, 139, 250, 0.65), transparent);
+  filter: blur(0.3px);
+  animation: chat-wind-sweep 900ms cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.chat-wind-line:nth-child(1) { top: 30%; animation-delay: 0ms; }
+.chat-wind-line:nth-child(2) { top: 42%; animation-delay: 90ms; width: 55%; }
+.chat-wind-line:nth-child(3) { top: 56%; animation-delay: 170ms; width: 78%; }
+.chat-wind-line:nth-child(4) { top: 68%; animation-delay: 250ms; width: 48%; }
+
+@keyframes chat-wind-sweep {
+  0% { opacity: 0; transform: translateX(-18vw) skewX(-18deg); }
+  18% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateX(150vw) skewX(-18deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-connect,
+  .name-glow-shift,
+  .chat-wind-line {
+    animation: none !important;
+  }
+}

@@ -106,7 +106,7 @@ export function NameForm({
 
       {/* Input */}
       <div className="relative flex flex-col gap-2">
-        <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-cyan-400/20 to-violet-500/20 blur-md" />
+        <div aria-hidden="true" className="name-glow" />
 
         <Input
           autoFocus
