@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/theme-toggle"
 import Link from 'next/link'
 import Image from 'next/image'
 import {
@@ -18,12 +19,17 @@ export function SiteHeader() {
   return (
     <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-5">
       <Brand />
-      <Link
-        href="/find"
-        className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
-      >
-        Find Someone
-      </Link>
+
+      <div className="flex items-center gap-3">
+        <ThemeToggle />
+
+        <Link
+          href="/find"
+          className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
+        >
+          Find Someone
+        </Link>
+      </div>
     </header>
   )
 }
