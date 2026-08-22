@@ -10,7 +10,7 @@ The application now uses `/student` as the canonical student experience. `/` and
 
 1. Create a Supabase project.
 2. Open **SQL Editor**.
-3. Run `supabase/schema.sql` exactly once.
+3. Run the current `supabase/schema.sql`. If the database already exists, run the current file again so the rate-limit RPC is updated too.
 4. Obtain the project URL and service-role key from Supabase project settings.
 
 The service-role key must never be committed to GitHub or exposed through a `NEXT_PUBLIC_*` variable.

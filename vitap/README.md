@@ -14,6 +14,7 @@ The `/student` route is the primary student experience. `/` and the legacy `/fin
 - Tailwind CSS
 - Supabase PostgreSQL
 - Vercel
+- `next-themes` for persistent light/dark mode
 
 ## Product flow
 
@@ -34,7 +35,8 @@ The `/student` route is the primary student experience. `/` and the legacy `/fin
 - Every chat request verifies the current session is a participant in the match.
 - Supabase `anon` and `authenticated` roles have no direct table access.
 - Matchmaking uses a PostgreSQL function with row locking to prevent double matches.
-- Rate limits protect match requests and messages.
+- Database-backed rate limits protect match requests, messages, and admin login attempts.
+- Rate-limit consumption is serialized per bucket in PostgreSQL.
 - Never expose `SUPABASE_SERVICE_ROLE_KEY` to browser code.
 
 ## Deployment

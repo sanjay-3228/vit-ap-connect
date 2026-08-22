@@ -27,13 +27,16 @@ export async function POST(req: NextRequest) {
   const supabase = getAdminClient()
   const { data: match } = await supabase
     .from('matches')
-    .select('id, user1_id, user2_id')
+    .select('id, user1_id, user2_id, status')
     .eq('id', body.matchId)
     .maybeSingle()
 
   if (!match) return NextResponse.json({ error: 'Match not found.' }, { status: 404 })
   if (match.user1_id !== user.id && match.user2_id !== user.id) {
     return NextResponse.json({ error: 'Not authorized.' }, { status: 403 })
+  }
+  if (match.status !== 'active') {
+    return NextResponse.json({ error: 'This connection has already ended.' }, { status: 409 })
   }
 
   const partnerId = match.user1_id === user.id ? match.user2_id : match.user1_id

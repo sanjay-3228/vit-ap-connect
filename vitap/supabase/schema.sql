@@ -56,8 +56,7 @@ create table if not exists public.rate_limits (
   bucket_key text not null,
   bucket text not null,
   window_start timestamptz not null,
-  count integer not null default 0,
-  unique (bucket_key, bucket, window_start)
+  count integer not null default 1
 );
 
 alter table public.matches drop constraint if exists users_match_fk;
@@ -72,6 +71,56 @@ create index if not exists matches_status_idx on public.matches(status, created_
 create index if not exists messages_match_created_idx on public.messages(match_id, created_at);
 create index if not exists reports_created_idx on public.reports(created_at desc);
 create index if not exists rate_limits_lookup_idx on public.rate_limits(bucket_key, bucket, window_start);
+
+-- Atomic, concurrency-safe rate-limit consumption. The advisory lock is
+-- transaction-scoped and keyed by the caller's bucket, so separate users do
+-- not block one another while concurrent requests for the same bucket cannot
+-- race past the configured limit.
+create or replace function public.consume_rate_limit(
+  p_bucket_key text,
+  p_bucket text,
+  p_limit integer,
+  p_window_ms bigint
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  used_count integer;
+  cutoff timestamptz;
+begin
+  if p_limit <= 0 or p_window_ms <= 0 then
+    return jsonb_build_object('allowed', false, 'remaining', 0);
+  end if;
+
+  perform pg_advisory_xact_lock(
+    hashtextextended(coalesce(p_bucket_key, '') || ':' || coalesce(p_bucket, ''), 0)
+  );
+
+  cutoff := now() - (p_window_ms * interval '1 millisecond');
+
+  select count(*)
+    into used_count
+  from public.rate_limits
+  where bucket_key = p_bucket_key
+    and bucket = p_bucket
+    and window_start >= cutoff;
+
+  if used_count >= p_limit then
+    return jsonb_build_object('allowed', false, 'remaining', 0);
+  end if;
+
+  insert into public.rate_limits (bucket_key, bucket, window_start, count)
+  values (p_bucket_key, p_bucket, now(), 1);
+
+  return jsonb_build_object(
+    'allowed', true,
+    'remaining', greatest(0, p_limit - used_count - 1)
+  );
+end;
+$$;
 
 -- Atomic matchmaking. SECURITY DEFINER is safe here because the application
 -- calls this only through the server-side Supabase service role.
@@ -137,3 +186,5 @@ revoke all on public.blocks from anon, authenticated;
 revoke all on public.rate_limits from anon, authenticated;
 revoke execute on function public.find_match(uuid) from public, anon, authenticated;
 grant execute on function public.find_match(uuid) to service_role;
+revoke execute on function public.consume_rate_limit(text, text, integer, bigint) from public, anon, authenticated;
+grant execute on function public.consume_rate_limit(text, text, integer, bigint) to service_role;

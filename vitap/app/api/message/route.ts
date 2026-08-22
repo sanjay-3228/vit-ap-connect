@@ -16,6 +16,7 @@ async function authorizeMatch(userId: string, matchId: string) {
     .maybeSingle()
   if (!data) return null
   if (data.user1_id !== userId && data.user2_id !== userId) return null
+  if (data.status !== 'active') return null
   return data
 }
 

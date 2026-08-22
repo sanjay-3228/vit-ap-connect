@@ -1,5 +1,6 @@
 import { getAdminClient } from './supabase/admin'
 import { WAITING_TIMEOUT_MS, SESSION_TTL_MS } from './config'
+import { cleanupRateLimits } from './rateLimit'
 
 /**
  * Put a user into the waiting pool (only if eligible & not banned) and try
@@ -92,12 +93,13 @@ export async function runCleanup(): Promise<void> {
     .update({ status: 'ended', match_id: null })
     .lt('last_seen', sessionCutoff)
     .neq('status', 'ended')
+
+  await cleanupRateLimits().catch(() => {})
 }
 
 export type PublicMatch = {
   matchId: string
   partnerName: string
-  partnerId: string
   status: 'active' | 'ended'
 }
 
@@ -130,7 +132,6 @@ export async function getMatchForUser(
   return {
     matchId: match.id,
     partnerName: partner?.display_name ?? 'Student',
-    partnerId,
     status: match.status,
   }
 }

@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { ShieldCheck } from 'lucide-react'
+import { ThemeToggle } from '@/components/theme-toggle'
 
 export function AdminLogin() {
   const router = useRouter()
@@ -38,7 +39,10 @@ export function AdminLogin() {
   }
 
   return (
-    <main className="flex min-h-svh items-center justify-center bg-background px-4">
+    <main className="relative flex min-h-svh items-center justify-center bg-background px-4">
+      <div className="absolute right-4 top-4">
+        <ThemeToggle />
+      </div>
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
           <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
