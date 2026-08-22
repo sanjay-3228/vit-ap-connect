@@ -325,3 +325,51 @@ body {
     animation: none !important;
   }
 }
+
+/* Final name-screen polish */
+.name-input {
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.055);
+}
+
+.name-input:focus {
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.10);
+}
+
+.dark .name-input {
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.08);
+}
+
+.dark .name-input:focus {
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.12);
+}
+
+.name-heading-gradient {
+  background-size: 220% 100%;
+  animation: name-heading-shift 6s ease-in-out infinite;
+}
+
+@keyframes name-heading-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Keep the start/sparkle symbol glow tight to its tile. */
+.dark .name-glow {
+  opacity: 0.32;
+  filter: blur(7px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name-heading-gradient { animation: none !important; }
+}
+
+/* Avoid the browser's default blue selection highlight. */
+::selection {
+  background: rgba(148, 163, 184, 0.32);
+  color: inherit;
+}
+
+.dark ::selection {
+  background: rgba(148, 163, 184, 0.28);
+  color: inherit;
+}
