@@ -92,6 +92,14 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ status: 'ended' })
       }
       if (fresh.status === 'waiting') {
+        // Re-attempt matching in case a new user joined the pool since our last try.
+        const retryMatchId = await enterPoolAndMatch(fresh.id)
+        if (retryMatchId) {
+          const match = await getMatchForUser(fresh.id, retryMatchId)
+          if (match && match.status === 'active') {
+            return NextResponse.json({ status: 'matched', match })
+          }
+        }
         return NextResponse.json({ status: 'waiting' })
       }
       return NextResponse.json({ status: 'idle' })
