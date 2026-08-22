@@ -33,7 +33,8 @@ export async function GET() {
     supabase
       .from('users')
       .select('*', { count: 'exact', head: true })
-      .eq('status', 'waiting'),
+      .eq('status', 'waiting')
+      .eq('is_banned', false),
     supabase
       .from('matches')
       .select('*', { count: 'exact', head: true })
