@@ -12,6 +12,9 @@ import { isUuid, sanitizeText } from '@/lib/validation'
 export async function POST(req: NextRequest) {
   const user = await getCurrentUser()
   if (!user) return NextResponse.json({ error: 'Session expired.' }, { status: 401 })
+  if (user.is_banned) {
+    return NextResponse.json({ error: 'This session has been suspended.' }, { status: 403 })
+  }
 
   let body: { matchId?: unknown; reason?: unknown; block?: unknown }
   try {
