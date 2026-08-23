@@ -298,7 +298,7 @@ export function Chat({
 
           const row = payload as Partial<RealtimeMessage>
 
-          if (!row.id || !row.message || !row.createdAt || !row.senderId) {
+          if (!row.id || !row.message || !row.created_at || !row.sender_id) {
             return
           }
 
@@ -307,8 +307,8 @@ export function Chat({
           appendUnique({
             id: row.id,
             message: row.message,
-            createdAt: row.createdAt,
-            mine: Boolean(currentUserId && row.senderId === currentUserId),
+            createdAt: row.created_at,
+            mine: Boolean(currentUserId && row.sender_id === currentUserId),
           })
         },
       )
@@ -821,7 +821,7 @@ export function Chat({
           </Button>
 
           <div className="relative">
-            <div className="flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 via-blue-500 to-sky-400 text-sm font-bold text-white shadow-[0_0_20px_rgba(124,58,237,0.3)]">
+            <div className="flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 via-blue-500 to-sky-400 text-sm font-bold text-white shadow-[0_0_20px_rgba(124,58,237,0.2)]">
               {initial}
             </div>
 
@@ -1051,7 +1051,7 @@ export function Chat({
                   <div
                     className={
                       m.mine
-                        ? 'max-w-[80%] rounded-2xl rounded-br-md border border-violet-400/20 bg-gradient-to-br from-violet-600 via-blue-500 to-sky-500 px-4 py-2.5 text-sm leading-relaxed text-white shadow-[0_0_18px_rgba(124,58,237,0.12)]'
+                        ? 'max-w-[80%] rounded-2xl rounded-br-md border border-violet-400/20 bg-gradient-to-br from-violet-600 via-blue-500 to-sky-500 px-4 py-2.5 text-sm leading-relaxed text-white'
                         : 'max-w-[80%] rounded-2xl rounded-bl-md border border-border bg-card/80 px-4 py-2.5 text-sm leading-relaxed text-foreground backdrop-blur-md'
                     }
                   >
